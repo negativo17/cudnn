@@ -4,8 +4,8 @@
 %global         _build_id_links none
 %global         cuda_version 13
 
-Name:           cuda-cudnn
-Version:        9.25.0.15
+Name:           cudnn
+Version:        9.28.1.4
 Release:        1%{?dist}
 Epoch:          1
 Summary:        NVIDIA CUDA Deep Neural Network library (cuDNN)
@@ -15,6 +15,9 @@ ExclusiveArch:  x86_64 aarch64
 
 Source0:        https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-x86_64/cudnn-linux-x86_64-%{version}_cuda%{cuda_version}-archive.tar.xz
 Source1:        https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-sbsa/cudnn-linux-sbsa-%{version}_cuda%{cuda_version}-archive.tar.xz
+
+Obsoletes:      cuda-cudnn < %{?epoch:%{epoch}:}%{version}-%{release}
+Provides:       cuda-cudnn = %{?epoch:%{epoch}:}%{version}-%{release}
 
 %description
 The NVIDIA CUDA Deep Neural Network library (cuDNN) is a GPU-accelerated
@@ -27,6 +30,8 @@ Learning SDK.
 Summary:        Development files for %{name}
 Requires:       %{name}%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
 Requires:       cuda%{?_isa} >= %{?epoch:%{epoch}:}%{cuda_version}
+Obsoletes:      cuda-cudnn-devel < %{?epoch:%{epoch}:}%{version}-%{release}
+Provides:       cuda-cudnn-devel = %{?epoch:%{epoch}:}%{version}-%{release}
 
 %description    devel
 The %{name}-devel package contains libraries and header files for developing
@@ -35,6 +40,8 @@ applications that use %{name}.
 %package        static
 Summary:        Static libraries for %{name}
 Requires:       %{name}-devel%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
+Obsoletes:      cuda-cudnn-static < %{?epoch:%{epoch}:}%{version}-%{release}
+Provides:       cuda-cudnn-static = %{?epoch:%{epoch}:}%{version}-%{release}
 
 %description    static
 Static library files for %{name}.
@@ -71,6 +78,10 @@ chmod 644 %{buildroot}%{_includedir}/*
 %{_libdir}/libcudnn*.a
 
 %changelog
+* Sat Nov 28 2026 Simone Caronni <negativo17@gmail.com> - 1:9.28.1.4-1
+- Update to 9.28.1.4.
+- Rename from cuda-cudnn to cudnn.
+
 * Sat Aug 08 2026 Simone Caronni <negativo17@gmail.com> - 1:9.25.0.15-1
 - Update to 9.25.0.15.
 

@@ -5,7 +5,7 @@
 %global         cuda_version 13
 
 Name:           cudnn
-Version:        9.28.1.4
+Version:        9.29.0.40
 Release:        1%{?dist}
 Epoch:          1
 Summary:        NVIDIA CUDA Deep Neural Network library (cuDNN)
@@ -78,6 +78,9 @@ chmod 644 %{buildroot}%{_includedir}/*
 %{_libdir}/libcudnn*.a
 
 %changelog
+* Fri Dec 11 2026 Simone Caronni <negativo17@gmail.com> - 1:9.29.0.40-1
+- Update to 9.29.0.40.
+
 * Sat Nov 28 2026 Simone Caronni <negativo17@gmail.com> - 1:9.28.1.4-1
 - Update to 9.28.1.4.
 - Rename from cuda-cudnn to cudnn.
